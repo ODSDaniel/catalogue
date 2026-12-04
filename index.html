@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon catalogue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <h1>Mon<br>catalogue</h1>
+    <nav id="categories" aria-label="Catégories"></nav>
+
+    <form id="form-categorie">
+      <input id="nouvelle-icone" placeholder="✨" maxlength="4" aria-label="Emoji de la catégorie">
+      <input id="nouvelle-categorie" placeholder="Nouvelle catégorie" required>
+      <button type="submit" aria-label="Ajouter la catégorie">+</button>
+    </form>
+
+    <div class="sauvegarde">
+      <button type="button" id="export">Exporter</button>
+      <label class="bouton">Importer
+        <input type="file" id="import" accept=".json" hidden>
+      </label>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <span id="icone-categorie" class="grande-icone" aria-hidden="true"></span>
+      <div>
+        <h2 id="titre-categorie"></h2>
+        <div id="stats" class="stats"></div>
+      </div>
+    </header>
+
+    <form id="form-element">
+      <input id="titre" placeholder="Ajouter un titre…" required>
+      <select id="statut" aria-label="Statut"></select>
+      <input id="note" type="number" min="0" max="10" step="0.5" placeholder="Note /10">
+      <button type="submit">Ajouter</button>
+    </form>
+
+    <div class="barre-outils">
+      <div class="onglets" id="onglets" role="tablist"></div>
+      <input id="recherche" type="search" placeholder="Rechercher…" aria-label="Rechercher dans cette catégorie">
+      <select id="tri" aria-label="Trier par">
+        <option value="note">Meilleures notes</option>
+        <option value="date">Plus récents</option>
+        <option value="titre">A → Z</option>
+      </select>
+    </div>
+    <ul id="liste"></ul>
+  </main>
+
+  <dialog id="dialogue" aria-labelledby="titre-dialogue">
+    <form id="form-edition">
+      <h3 id="titre-dialogue">Modifier</h3>
+      <label>Titre
+        <input id="edit-titre" required>
+      </label>
+      <div class="deux">
+        <label>Catégorie
+          <select id="edit-categorie"></select>
+        </label>
+        <label>Statut
+          <select id="edit-statut"></select>
+        </label>
+      </div>
+      <label id="edit-note-label">Note /10
+        <input id="edit-note" type="number" min="0" max="10" step="0.5">
+      </label>
+      <label>Commentaire
+        <textarea id="edit-commentaire" rows="4" placeholder="Ton avis, une remarque, qui te l'a conseillé…"></textarea>
+      </label>
+      <div class="actions">
+        <button type="button" id="edit-annuler" class="secondaire">Annuler</button>
+        <button type="submit">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
